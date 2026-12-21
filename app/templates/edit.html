@@ -1,0 +1,13 @@
+{% extends 'base.html' %}
+{% block content %}
+<article><div class="bar"><h1>点検を{{ '修正' if row else '登録' }}</h1><a href="/">一覧へ</a></div>
+<form method="post" enctype="multipart/form-data">{{ csrf() }}
+<label>設備名<input name="equipment" required maxlength="120" value="{{ row.equipment if row }}"></label>
+<label>点検日<input type="date" name="inspected" required value="{{ row.inspected if row else today }}"></label>
+<label>結果<select name="result" required><option value="">選択してください</option>
+{% for result in results %}<option {{ 'selected' if row.result == result }}>{{ result }}</option>{% endfor %}</select></label>
+<label>所見<textarea rows="4" name="notes" maxlength="5000">{{ row.notes if row }}</textarea></label>
+<label>写真<input type="file" name="photo" accept="image/jpeg,image/png,image/webp">
+<small>JPEG・PNG・WebP ／ 2MB・2500万画素まで。{% if row.photo %}未選択なら現在の写真を保持します。{% endif %}</small></label>
+<button>保存する</button></form></article>
+{% endblock %}
