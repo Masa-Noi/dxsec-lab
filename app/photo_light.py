@@ -27,13 +27,7 @@ PAGE = """<!doctype html>
 
 def brighten(image):
     """写真を1.5倍の明るさにする"""
-    from PIL import Image, ImageMath
-
-    channels = [
-        ImageMath.eval("convert(min(a * 3 / 2, 255), 'L')", a=channel)
-        for channel in image.convert("RGB").split()
-    ]
-    return Image.merge("RGB", channels)
+    return image.convert("RGB").point(lambda value: min(value * 3 // 2, 255))
 
 
 def read_and_brighten(stream):
