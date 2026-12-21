@@ -93,3 +93,11 @@ def test_mail(clients, monkeypatch):
         post(one, "/new", **abnormal)
         assert server.send_message.call_count == 2
         assert server.send_message.call_args.args[0]["To"] == "admin@example.invalid"
+
+
+def test_ping_without_login(monkeypatch):
+    monkeypatch.setenv("APP_VERSION", "test-123")
+    response = app.test_client().get("/ping")
+    assert response.status_code == 200
+    assert response.get_json() == {"status": "ok", "version": "test-123"}
+    assert "Set-Cookie" not in response.headers
