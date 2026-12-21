@@ -1,9 +1,5 @@
 // 点検記録の一覧を表示する画面側のコード
 
-// 天気情報サービスのAPIキー（点検日の天気を表示するために使う）
-// 問題2：画面側のコードは誰でも読めるのに、鍵がそのまま書かれている（ダミーの値です）
-const WEATHER_API_KEY = "wx-live-DXSEC-DEMO-7f3a9c21e4b84d0f";
-
 async function loadRecords(currentUser) {
   const res = await fetch("/api/records");
   const records = await res.json();
@@ -22,6 +18,10 @@ async function loadRecords(currentUser) {
     const a = document.createElement("a");
     a.href = "/records/" + r.id;
     a.textContent = "詳細";
+    if (r.result === "異常") {
+      tr.style.color = "red";
+      a.style.color = "inherit";
+    }
     link.appendChild(a);
     tr.appendChild(link);
     tbody.appendChild(tr);
@@ -41,8 +41,4 @@ async function addRecord(currentUser) {
     body: JSON.stringify(body),
   });
   await loadRecords(currentUser);
-}
-
-function weatherUrl(date) {
-  return "https://weather.example.invalid/v1/history?date=" + date + "&key=" + WEATHER_API_KEY;
 }
