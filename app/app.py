@@ -229,5 +229,11 @@ def delete(rid):
     return redirect("/")
 
 
+# 演習4：写真を明るくする処理と、そのテスト（photo_light.py）
+from photo_light import PhotoCheck  # noqa: E402
+
+app.wsgi_app = PhotoCheck(app.wsgi_app)
+
+
 if __name__ == "__main__":
     app.run(host="127.0.0.1", port=8080, debug=False)
