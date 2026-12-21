@@ -16,7 +16,7 @@ from werkzeug.security import check_password_hash, generate_password_hash
 
 app = Flask(__name__, static_folder=None)
 app.config.update(
-    SECRET_KEY=os.getenv("SECRET_KEY") or secrets.token_hex(32),
+    SECRET_KEY=os.environ["SECRET_KEY"],
     DATABASE=Path(__file__).with_name("inspections.db"),
     MAX_CONTENT_LENGTH=3 * 1024 * 1024,
     SESSION_COOKIE_SAMESITE="Lax",
@@ -54,6 +54,8 @@ def close_db(error):
 
 @app.before_request
 def authorize():
+    if request.endpoint == "ping":
+        return None
     g.user = session.get("user")
     g.admin = g.user == "admin"
     if request.endpoint != "login" and g.user not in app.config["ACCOUNTS"]:
@@ -75,6 +77,11 @@ def headers(response):
         "default-src 'self'; style-src 'unsafe-inline'; frame-ancestors 'none'; "
         "base-uri 'none'; form-action 'self'")
     return response
+
+
+@app.get("/ping")
+def ping():
+    return {"status": "ok", "version": os.getenv("APP_VERSION")}
 
 
 @app.route("/login", methods=["GET", "POST"])
