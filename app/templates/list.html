@@ -1,0 +1,12 @@
+{% extends 'base.html' %}
+{% block content %}
+<div class="bar"><h1>{{ 'すべての点検記録' if g.admin else '自分の点検記録' }} <small>{{ rows|length }}件</small></h1>
+{% if not g.admin %}<a class="btn" href="/new">＋ 点検を登録</a>{% endif %}</div>
+<form class="bar"><input type="search" placeholder="設備名で検索" aria-label="設備名" name="q" value="{{ query }}"><button>検索</button>{% if query %}<a href="/">解除</a>{% endif %}</form>
+{% for row in rows %}
+<a class="entry" href="/records/{{ row.id }}"><time>{{ row.inspected }}</time><strong>{{ row.equipment }}</strong>
+{% if row.has_photo %}<small>写真あり</small>{% endif %}
+{% if g.admin %}<small>{{ row.owner }}</small>{% endif %}
+{% if row.pending %}<small>メール未送信</small>{% endif %}<span class="{{ row.result }}">{{ row.result }}</span> 〉</a>
+{% else %}<article>{{ '一致する記録がありません。' if query else 'まだ点検記録がありません。' }}</article>{% endfor %}
+{% endblock %}

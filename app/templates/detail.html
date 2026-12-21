@@ -1,0 +1,12 @@
+{% extends 'base.html' %}
+{% block content %}
+<article><div class="bar"><a href="/">〈 一覧へ</a>{% if not g.admin %}<a class="btn" href="/records/{{ row.id }}/edit">修正する</a>{% endif %}</div>
+<small>{{ row.inspected }}　担当 {{ row.owner }}</small>
+<div class="bar"><h1>{{ row.equipment }}</h1><span class="{{ row.result }}">{{ row.result }}</span></div>
+{% if row.pending %}<div class="notice">異常通知メール未送信
+{% if g.admin %}<form method="post" action="/records/{{ row.id }}/retry">{{ csrf() }}<button>再送する</button></form>{% endif %}</div>{% endif %}
+<b>所見</b><p>{{ row.notes or '記載なし' }}</p>
+{% if row.photo %}<img src="/records/{{ row.id }}/photo" alt="点検写真">{% endif %}
+{% if g.admin %}<details><summary>記録を削除</summary><p>写真も削除され、元に戻せません。</p>
+<form method="post" action="/records/{{ row.id }}/delete">{{ csrf() }}<button>削除を確定</button></form></details>{% endif %}</article>
+{% endblock %}
